@@ -1,0 +1,65 @@
+[
+  {
+    "title": "Đất Rừng Phương Nam",
+    "genre": "Phiêu lưu",
+    "year": 2023,
+    "duration": 110,
+    "director": "Nguyễn Quang Dũng",
+    "description": "Cậu bé An lưu lạc khắp miền Tây Nam Bộ để đi tìm cha.",
+    "poster_url": ""
+  },
+  {
+    "title": "Hai Phượng",
+    "genre": "Hành động",
+    "year": 2019,
+    "duration": 98,
+    "director": "Lê Văn Kiệt",
+    "description": "Một người mẹ truy đuổi băng buôn người để cứu con gái bị bắt cóc.",
+    "poster_url": ""
+  },
+  {
+    "title": "Mắt Biếc",
+    "genre": "Tình cảm",
+    "year": 2019,
+    "duration": 117,
+    "director": "Victor Vũ",
+    "description": "Chuyện tình đơn phương của Ngạn dành cho Hà Lan, chuyển thể từ truyện của Nguyễn Nhật Ánh.",
+    "poster_url": ""
+  },
+  {
+    "title": "Bố Già",
+    "genre": "Gia đình",
+    "year": 2021,
+    "duration": 128,
+    "director": "Trấn Thành, Vũ Ngọc Đãng",
+    "description": "Ông Ba Sang và những mâu thuẫn thế hệ với con trai trong một xóm lao động ở Sài Gòn.",
+    "poster_url": ""
+  },
+  {
+    "title": "Lật Mặt 7: Một Điều Ước",
+    "genre": "Gia đình",
+    "year": 2024,
+    "duration": 138,
+    "director": "Lý Hải",
+    "description": "Người mẹ già bị thương và năm người con phải chọn ai sẽ chăm sóc mẹ.",
+    "poster_url": ""
+  },
+  {
+    "title": "Mai",
+    "genre": "Tình cảm",
+    "year": 2024,
+    "duration": 131,
+    "director": "Trấn Thành",
+    "description": "Mai, một nhân viên mát-xa, gặp Dương và phải đối mặt với quá khứ của mình.",
+    "poster_url": ""
+  },
+  {
+    "title": "hello",
+    "genre": "vuii nhộn",
+    "year": 2026,
+    "duration": 45,
+    "director": "xuân",
+    "description": "vui tươi",
+    "poster_url": ""
+  }
+]

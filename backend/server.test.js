@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import sampleMovies from './movies.json' with { type: 'json' };
 
 process.env.DB_PATH = ':memory:';
 const { app, saveAdmin } = await import('./server.js');
@@ -46,6 +47,10 @@ test('API tài khoản và quản lý phim', async (t) => {
   const login = await call('POST', '/login', { ...admin, password: 'matkhaumoi1' });
   assert.equal(login.body.role, 'admin');
   token = login.body.token;
+
+  const samples = (await call('GET', '/movies')).body;
+  assert.equal(samples.length, sampleMovies.length);
+  for (const { id } of samples) assert.equal((await call('DELETE', `/movies/${id}`)).status, 204);
 
   const created = await call('POST', '/movies', movie);
   assert.equal(created.status, 201);

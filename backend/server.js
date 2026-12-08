@@ -2,8 +2,10 @@ import express from 'express';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
+import sampleMovies from './movies.json' with { type: 'json' };
 
 const db = new DatabaseSync(process.env.DB_PATH ?? join(import.meta.dirname, 'movies.db'));
+const isNewDatabase = !db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'movies'").get();
 db.exec(`CREATE TABLE IF NOT EXISTS movies (
   id INTEGER PRIMARY KEY,
   title TEXT NOT NULL,
@@ -42,6 +44,13 @@ function parseMovie(body) {
   if (errors.length) throw httpError(400, errors.join('; '));
   return [title.trim(), genre.trim(), year, duration, director, description, poster_url];
 }
+
+const insertMovie = (body) => db.prepare(`INSERT INTO movies
+  (title, genre, year, duration, director, description, poster_url)
+  VALUES (?, ?, ?, ?, ?, ?, ?)`).run(...parseMovie(body));
+
+// Chỉ nạp phim mẫu khi vừa tạo database, để phim admin đã xóa không hiện lại.
+if (isNewDatabase) sampleMovies.forEach(insertMovie);
 
 function parseAccount(body) {
   const { username, password } = body ?? {};
@@ -129,9 +138,7 @@ app.get('/movies/:id', (req, res) => {
 });
 
 app.post('/movies', (req, res) => {
-  const { lastInsertRowid } = db.prepare(`INSERT INTO movies
-    (title, genre, year, duration, director, description, poster_url)
-    VALUES (?, ?, ?, ?, ?, ?, ?)`).run(...parseMovie(req.body));
+  const { lastInsertRowid } = insertMovie(req.body);
   res.status(201).json(findMovie(lastInsertRowid));
 });
 

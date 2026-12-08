@@ -21,7 +21,7 @@ npm start
 
 Mở http://localhost:3001. Lệnh `npm run admin` tạo tài khoản admin, hoặc đặt lại mật khẩu nếu tài khoản đã có. Mật khẩu cần ít nhất 8 ký tự.
 
-Dữ liệu nằm trong `backend/movies.db`, được tạo ở lần chạy đầu và không đưa lên git.
+Dữ liệu nằm trong `backend/movies.db`, được tạo ở lần chạy đầu với các phim mẫu trong `backend/movies.json`. File `movies.db` chứa tài khoản nên không đưa lên git.
 
 ## Kiểm thử
 

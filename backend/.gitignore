@@ -1,0 +1,4 @@
+node_modules/
+*.db
+# Đường dẫn cache riêng của từng máy
+.npmrc
